@@ -273,45 +273,19 @@ main{padding:clamp(16px,3vw,28px);max-width:1600px;margin:0 auto}
 }
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+:root{--bg:#f5f8ff;--panel:white;--panel2:#f6f8fc;--ink:#172235;--soft:#48566b;--faint:#52647a;--line:#d6dfe9;--line2:#e6ebf1;--blue:#125bc1;--blue-d:#104b9b;--sky:#589df8;color-scheme:light}
+.top{height:76px;flex-wrap:nowrap;background:#f5f8ff}.brand{align-items:center;min-width:180px;margin:0}.brand span{color:#176bd2;font-size:40px}.brand h1{font-size:1.5rem}.search{flex:1;max-width:720px;background:#e8effa;border:0;padding:11px 18px}.search input{width:100%;min-width:0;font-size:1rem}.top>.btn{margin-left:auto}
+.rail{position:fixed;top:76px;bottom:0;width:196px;padding:24px 12px;display:flex;flex-direction:column;gap:7px}.rail button{display:flex;align-items:center;gap:12px;padding:12px 17px;text-align:left;border-radius:16px;font-size:1rem}.rail [aria-current=page]{background:#d6e6ff;color:#104781;font-weight:650}.rail #btnNew{background:#c4ddff;font-weight:600;margin-bottom:15px}
+main{margin:0 12px 0 196px;background:white;border-radius:22px;min-height:calc(100vh - 88px);padding:clamp(18px,3vw,44px)}.pagetitle,.herotop,.quick,.tileline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pagetitle{justify-content:space-between;margin-bottom:22px}.pagetitle h2{font-size:2rem}#cloudState{font-size:.875rem;color:var(--soft)}.hero{background:#e7f0ff;border-radius:20px;padding:clamp(18px,3vw,36px);margin-bottom:28px}.hero h3{font-size:1.8rem}.hero p,.tile p{margin:3px 0 10px;color:var(--soft)}.herotop{margin:14px 0}.herotop>.btn{margin-left:auto}.hero .quick{border-top:1px solid #c7d7ec;padding-top:14px}.quick button,.quick a{color:#144d97;font-weight:550;text-decoration:underline;text-underline-offset:3px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:16px;margin:12px 0}.tile{text-align:left;background:white;border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0;overflow-wrap:anywhere}.tile:hover{background:#f6f9ff;border-color:#93b8ec}.tile strong{font-size:1.05rem}.badge{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#dcefe2;color:#235d38;font-size:22px}.tile:nth-child(3n+2) .badge{background:#fde9d5;color:#8b4814}.tile:nth-child(3n) .badge{background:#ece3fe;color:#6d4298}.tile p{margin-top:12px}.btn.primary{background:#105bcb;color:white;border-radius:12px;padding:10px 16px}.entry,.herotop,.quick,.dbody{overflow-wrap:anywhere}.tabs{overflow:auto}.board{max-width:100%;overflow:auto}.historyRow{display:block;width:100%;text-align:left;padding:15px;border-bottom:1px solid var(--line)}.historyRow small{display:block;color:var(--soft)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.drawer .dbody{padding-bottom:50px}.drawer{max-width:100vw}
+@media(max-width:720px){.brand{min-width:0;gap:4px}.brand h1{font-size:1.1rem;white-space:nowrap}.brand span{font-size:26px}.top{height:auto;min-height:58px;padding:8px;gap:6px}.search{min-width:0;padding:8px}.search input{font-size:.875rem}.rail{z-index:42;inset:auto 0 0;width:auto;padding:5px 4px max(5px,env(safe-area-inset-bottom));background:#eef4ff;border-top:1px solid var(--line);flex-direction:row;justify-content:space-around}.rail button,.rail #btnNew{flex-direction:column;justify-content:center;gap:0;text-align:center;padding:5px 8px;margin:0;font-size:.85rem;min-height:46px}.rail #btnNew{order:4}.rail button span{display:block}main{margin:0;padding:18px 14px 90px;border-radius:0}.tiles{grid-template-columns:1fr;gap:9px}.tile{padding:12px}.tile p{margin:4px 0}.herotop>.btn{width:100%;justify-content:center}.quick{gap:9px}.hero{margin-bottom:19px}.pagetitle{gap:6px}.pagetitle h2{font-size:1.55rem}.row2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <h1>Build Log</h1>
-    <span class="sub">Project tracker</span>
-  </div>
-  <div class="search">
-    <span aria-hidden="true">⌕</span>
-    <input id="q" type="search" placeholder="Filter projects" aria-label="Filter projects">
-  </div>
-  <button class="btn" id="btnStages">Stages</button>
-  <button class="btn" id="btnData">Backup</button>
-  <button class="btn primary" id="btnNew">+ Project</button>
-</header>
-
-<main>
-  <section class="focus">
-    <div class="card now" id="nowPanel"></div>
-    <div class="side">
-      <div class="stats" id="stats"></div>
-      <div class="card next">
-        <h3>Next up</h3>
-        <div class="nextlist" id="nextList"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="boardhead">
-    <h2>Board</h2>
-    <span class="rule"></span>
-    <span class="muted mono" id="boardCount"></span>
-  </div>
-  <p class="boardhint">Click a project to open its daily log, errors and learnings. Drag a card to another column to change its stage, or use ▲▼ to change its priority.</p>
-  <div class="board" id="board"></div>
-</main>
-
+<header class="top"><div class="brand"><span aria-hidden="true">▱</span><h1>Build Log</h1></div><label class="search">⌕ <input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></label><button class="btn" id="btnData">Backup</button></header>
+<nav class="rail"><button id="btnNew">＋ New project</button><button data-view="home">⌂ <span>Home</span></button><button data-view="projects">▤ <span>Projects</span></button><button data-view="history">◷ <span>History</span></button></nav>
+<main><div class="pagetitle"><h2 id="viewTitle">Home</h2><span id="cloudState" role="status"></span></div><section id="landing"></section><section id="kanban" hidden><div class="boardhead"><h2>Stage board</h2><button class="btn" id="btnStages">Edit stages</button><span id="boardCount"></span></div><div class="board" id="board"></div></section></main>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
@@ -339,6 +313,7 @@ function daysSince(iso){
   return Math.floor((Date.now()-t)/86400000);
 }
 function save(){
+  if(privateMode){queueCloud();return}
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
   catch(e){ toast("Could not save — browser storage is full or blocked"); }
 }
@@ -414,64 +389,45 @@ function toast(msg){
 function touch(p){ p.updated = today(); }
 
 /* ---------------- focus panel ---------------- */
-function renderFocus(){
-  var l = live();
-  var now = l[0];
-  var el = document.getElementById("nowPanel");
-
-  if(!now){
-    el.innerHTML = '<div class="eyebrow">Working on now</div>' +
-      '<h2>Nothing in flight</h2>' +
-      '<p class="pitch">Every project is in a stage marked done. Add one, or move something back onto the board.</p>' +
-      '<div class="acts"><button class="btn primary" data-act="new">+ New project</button></div>';
-  }else{
-    var st = stage(now.stage);
-    var d = daysSince(now.updated);
-    el.innerHTML =
-      '<div class="eyebrow">Working on now</div>' +
-      '<h2>'+esc(now.name)+'</h2>' +
-      (now.pitch ? '<p class="pitch">'+esc(now.pitch)+'</p>' : '') +
-      '<div class="meta">' +
-        '<span class="chip"><span class="dot" style="background:'+esc(st.color)+'"></span>'+esc(st.name)+'</span>' +
-        '<span class="chip kind">'+esc(now.kind)+'</span>' +
-        '<span class="chip'+(d>=14?' stale':'')+'">'+(d===0?"updated today":d===1?"1 day since update":d+" days since update")+'</span>' +
-        '<span class="chip">'+now.log.length+' log '+(now.log.length===1?'entry':'entries')+'</span>' +
-      '</div>' +
-      '<div class="acts">' +
-        '<button class="btn primary" data-open="'+now.id+'">Open</button>' +
-        '<button class="btn" data-quicklog="'+now.id+'">Log today’s work</button>' +
-        '<button class="btn" data-quickitems="'+now.id+'">Errors &amp; learnings</button>' +
-        (now.url ? '<a class="btn" href="'+esc(now.url)+'" target="_blank" rel="noopener">Visit</a>' : '') +
-      '</div>' +
-      lastLogHTML(now);
-  }
-
-  var open = l.length;
-  var stale = l.filter(function(p){ return daysSince(p.updated) >= 14; }).length;
-  var done = S.projects.length - open;
-  var errs = 0;
-  S.projects.forEach(function(p){
-    p.items.forEach(function(i){ if(i.kind==="error" && !i.resolved) errs++; });
-  });
-  document.getElementById("stats").innerHTML =
-    '<div class="stat"><b>'+open+'</b><span>In flight</span></div>' +
-    '<div class="stat"><b>'+done+'</b><span>Done</span></div>' +
-    '<div class="stat'+(stale?' warn':'')+'"><b>'+stale+'</b><span>Stalled</span></div>' +
-    '<div class="stat'+(errs?' warn':'')+'"><b>'+errs+'</b><span>Open errors</span></div>';
-
-  var next = l.slice(1,5);
-  document.getElementById("nextList").innerHTML = next.length
-    ? next.map(function(p,i){
-        var st = stage(p.stage);
-        return '<button class="nextrow" data-open="'+p.id+'">' +
-          '<span class="n">'+(i+2)+'</span>' +
-          '<span class="nm">'+esc(p.name)+'</span>' +
-          '<span class="chip"><span class="dot" style="background:'+esc(st.color)+'"></span>'+esc(st.name)+'</span>' +
-        '</button>';
-      }).join("")
-    : '<p class="empty">Nothing queued behind it.</p>';
+let currentView="home";
+const cloudURL="https://nagu-build-log-workspace.readyatlas32.chatgpt.site";
+const privateMode=location.origin===cloudURL;
+function latest(p){return (p.checkpoints||[]).at(-1)||{}}
+function badge(p){const icons={"SaveKart":"🛒","School Day Safari":"🐯","Paisa Tracker":"₹","Svadisht":"🍲"};return '<span class="badge" aria-hidden="true">'+(icons[p.name]||esc((p.name||"P").slice(0,1)))+'</span>'}
+function link(url,label){try{const u=new URL(url);if(["https:","http:"].includes(u.protocol))return '<a class="linkout" href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'}catch{}return ""}
+function actions(p){
+ const c=latest(p);
+ return '<div class="quick">'+(c.folder?'<button data-path="'+esc(p.id)+'">Copy folder path</button>':'')+link(c.source||p.repo,"Open source")+link(c.session,c.agent||"AI session")+(c.agent&&!link(c.session,"Session")?'<span>AI tool · '+esc(c.agent)+'</span>':'')+link(p.url,"Live app")+'</div>';
 }
-
+function renderFocus(){
+ const projects=S.projects.filter(matches);
+ const ranked=projects.slice().sort((a,b)=>(latest(b).time||"").localeCompare(latest(a).time||""));
+ const chosen=ranked.find(p=>latest(p).time&&!stage(p.stage).done)||live().find(matches)||ranked[0];
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===currentView?"page":"false"));
+ document.querySelector("#viewTitle").textContent={home:"Home",projects:"Projects",history:"History"}[currentView];
+ document.querySelector("#kanban").hidden=currentView!=="projects";
+ let html="";
+ if(currentView==="home"&&chosen){const c=latest(chosen);html='<article class="hero"><strong>Continue working</strong><div class="herotop">'+badge(chosen)+'<div><h3>'+esc(chosen.name)+'</h3><p>'+esc(c.next||chosen.pitch||"Add your first checkpoint")+'</p></div><button class="btn primary" data-open="'+esc(chosen.id)+'">▷ Resume project</button></div>'+ (c.time?'<p>Last worked · '+esc(c.time.slice(0,10))+'</p>':'')+actions(chosen)+'</article>'}
+ if(currentView==="home"){html+='<h2>My projects</h2><div class="tiles">'+projects.map(p=>'<button class="tile" data-open="'+esc(p.id)+'"><span class="tileline">'+badge(p)+'<strong>'+esc(p.name)+'</strong></span><p>'+esc(latest(p).next||p.pitch)+'</p><span class="chip">'+esc(stage(p.stage).name)+'</span></button>').join("")+'</div>'+(!projects.length?'No matching projects.':'')}
+ if(currentView==="history"){const entries=projects.flatMap(p=>[...(p.checkpoints||[]).map(c=>({when:c.time,text:c.done,next:c.next})),...p.log.map(e=>({when:e.date,text:e.text}))].map(e=>({...e,p}))).sort((a,b)=>b.when.localeCompare(a.when));html=entries.map(e=>'<button class="historyRow" data-open="'+esc(e.p.id)+'"><small>'+esc(e.when.slice(0,10))+' · '+esc(e.p.name)+'</small>'+esc(e.text)+(e.next?'<small>Next · '+esc(e.next)+'</small>':'')+'</button>').join("")||'<p>No checkpoints or daily logs yet.</p>'}
+ document.querySelector("#landing").innerHTML=html;
+ if(!privateMode)document.querySelector("#cloudState").innerHTML='On this device · <a href="'+cloudURL+'">Open private workspace</a>';
+}
+const checkpointFields={done:"What worked?",next:"Next action",folder:"Local folder path",source:"Repository or branch URL",agent:"AI tool",session:"AI conversation URL",run:"How to run it"};
+function resumePane(p){
+ const c=latest(p);
+ return '<h3>Last checkpoint</h3><p>'+esc(c.done||"Save a checkpoint so you can return to this project later.")+'</p>'+(c.time?'<p>Last worked · '+esc(c.time.slice(0,10))+'</p>':'')+Object.entries(checkpointFields).filter(([k])=>c[k]&&k!=="done").map(([k,l])=>'<div><strong>'+esc(l)+'</strong><p>'+esc(c[k])+'</p></div>').join("")+actions(p)+'<div class="actions"><button class="btn primary" data-checkpoint>Save checkpoint</button><button class="btn" data-handoff>Copy handoff</button></div>';
+}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.view){currentView=b.dataset.view;renderAll();return}
+ if(b.hasAttribute("data-path")||b.hasAttribute("data-handoff")){
+ const p=proj(b.dataset.path||openId);const c=latest(p);
+ const value=b.hasAttribute("data-path")?c.folder:[p.name,"Stage: "+stage(p.stage).name,p.repo,p.url,c.time,...Object.entries(checkpointFields).filter(([k])=>c[k]).map(([k,l])=>l+": "+c[k])].filter(Boolean).join("\n");
+ try{await navigator.clipboard.writeText(value);toast("Copied")}catch{showModal('<h2>Copy text</h2><textarea readonly>'+esc(value)+'</textarea><button class="btn" data-mclose="1">Close</button>')}return}
+ if(b.hasAttribute("data-checkpoint")){const p=proj(openId),c=latest(p);showModal('<h2>Save checkpoint</h2><form id="checkpointForm">'+Object.entries(checkpointFields).map(([k,l])=>'<div class="field"><label for="cp-'+k+'">'+l+'</label><input id="cp-'+k+'" name="'+k+'" '+(["done","next"].includes(k)?'required ':'')+(["source","session"].includes(k)?'type="url" ':'')+'value="'+esc(k==="done"?"":c[k]||(k==="source"?p.repo:""))+'"></div>').join("")+'<div class="actions"><button class="btn primary">Save checkpoint</button><button type="button" class="btn" data-mclose="1">Cancel</button></div></form>')}
+});
+document.addEventListener("submit",e=>{if(e.target.id!=="checkpointForm")return;e.preventDefault();const p=proj(openId);const c=Object.fromEntries(new FormData(e.target));c.time=new Date().toISOString();(p.checkpoints||=[]).push(c);touch(p);save();hideModal();renderAll();toast("Checkpoint saved")});
 function lastLogHTML(p){
   if(!p.log.length) return "";
   var last = p.log.slice().sort(function(a,b){ return a.date<b.date?1:a.date>b.date?-1:0; })[0];
@@ -532,7 +488,7 @@ function cardHTML(p, rank, st){
 
 /* ---------------- drawer ---------------- */
 function openDrawer(id){
-  openId = id; tab = "overview"; renderDrawer();
+  openId = id; tab = "resume"; renderDrawer();
   document.getElementById("drawer").classList.add("on");
   document.getElementById("drawer").setAttribute("aria-hidden","false");
   document.getElementById("scrim").classList.add("on");
@@ -559,12 +515,12 @@ function renderDrawer(){
         '<span class="chip">since '+esc(p.created)+'</span>' +
       '</div>' +
       '<div class="tabs" role="tablist">' +
-        tabBtn("overview","Overview") +
+        tabBtn("resume","Resume") + tabBtn("overview","Details") +
         tabBtn("log","Daily log ("+p.log.length+")") +
         tabBtn("items","Errors & learnings ("+p.items.length+")") +
       '</div>' +
     '</div>' +
-    '<div class="dbody">' + (tab==="overview" ? paneOverview(p) : tab==="log" ? paneLog(p) : paneItems(p)) + '</div>';
+    '<div class="dbody">' + (tab==="resume" ? resumePane(p) : tab==="overview" ? paneOverview(p) : tab==="log" ? paneLog(p) : paneItems(p)) + '</div>';
 }
 function tabBtn(id,label){
   return '<button class="tab" role="tab" data-tab="'+id+'" aria-selected="'+(tab===id)+'">'+esc(label)+'</button>';
@@ -674,13 +630,13 @@ function modalStages(){
 
 function modalData(){
   var n = S.projects.length;
-  showModal('<h2>Backup</h2><p class="sub">Everything lives in this browser only. Export before switching devices or clearing site data.</p>' +
+  showModal('<h2>Backup</h2><p class="sub">Download a backup or bring a saved workspace to this device.</p>' +
     '<div class="inline" style="margin-bottom:14px">' +
       '<button class="btn primary" data-export="1">Download JSON</button>' +
       '<button class="btn" data-copy="1">Copy to clipboard</button>' +
     '</div>' +
     '<div class="field"><label for="imp">Paste a backup to restore</label>' +
-    '<textarea id="imp" placeholder="Paste the JSON here, then press Restore."></textarea></div>' +
+    '<input id="backupFile" type="file" accept="application/json,.json"><textarea id="imp" placeholder="Paste the JSON here, then press Restore."></textarea></div>' +
     '<div class="inline"><button class="btn" data-import="1">Restore</button>' +
     '<span class="muted">Replaces all '+n+' current projects.</span></div>' +
     '<div class="mfoot"><button class="btn" data-mclose="1">Close</button>' +
@@ -872,7 +828,7 @@ document.addEventListener("input", function(ev){
 
 /* filter */
 document.getElementById("q").addEventListener("input", function(e){
-  filter = e.target.value.trim(); renderBoard();
+  filter = e.target.value.trim(); renderAll();
 });
 
 /* top bar */
@@ -946,11 +902,41 @@ document.addEventListener("drop", function(e){
   save(); renderAll();
 });
 
+document.addEventListener("change", async e=>{if(e.target.id==="backupFile" && e.target.files[0]) document.querySelector("#imp").value=await e.target.files[0].text()});
+let revision=0, pending=false, busy=false, paused=false, timer, cacheKey, initialized=false;
+function cloudStatus(msg){document.querySelector("#cloudState").textContent=msg}
+function queueCloud(){if(!privateMode||!initialized)return;pending=true;try{localStorage.setItem(cacheKey,JSON.stringify({revision,data:S}))}catch{toast("Local recovery storage unavailable")}clearTimeout(timer);timer=setTimeout(flushCloud,450);if(!paused)cloudStatus("Waiting to sync")}
+async function flushCloud(){
+ if(!pending||paused||busy)return;
+ busy=true;pending=false;const payload=JSON.stringify({revision,data:S});
+ try{
+  const res=await fetch("/api/workspace",{method:"PUT",headers:{"Content-Type":"application/json"},body:payload});
+  if(res.status===409){paused=true;throw Error("Another device saved changes. Export this draft, then load the cloud version.")}
+  if(!res.ok)throw Error("Sync interrupted. Your changes are waiting on this device.");
+  revision=(await res.json()).revision;
+  if(!pending){localStorage.removeItem(cacheKey);cloudStatus("Saved to private database")}else localStorage.setItem(cacheKey,JSON.stringify({revision,data:S}));
+ }catch(e){pending=true;cloudStatus(e.message);if(paused){const b=document.createElement("button");b.className="btn";b.textContent="Load cloud version";b.onclick=()=>{if(confirm("Discard this device’s pending edits and reload the saved cloud version?")){localStorage.removeItem(cacheKey);location.reload()}};document.querySelector("#cloudState").append(b)}}
+ finally{busy=false;if(pending&&!paused)timer=setTimeout(flushCloud,3000)}
+}
+async function startCloud(){
+ document.querySelector("main").inert=true;document.querySelector("nav").inert=true;document.querySelector("header").inert=true;cloudStatus("Opening private database…");
+ try{
+ const r=await fetch("/api/workspace",{cache:"no-store"});if(!r.ok)throw Error();const remote=await r.json();
+ revision=remote.revision;cacheKey="buildlog.pending."+remote.owner;
+ const saved=JSON.parse(localStorage.getItem(cacheKey)||"null");
+ S=saved?.data||remote.data||seed();initialized=true;renderAll();
+ document.querySelectorAll("main,nav,header").forEach(x=>x.inert=false);
+ if(saved){revision=saved.revision;queueCloud()}else if(!remote.data){queueCloud()}else cloudStatus("Saved to private database");
+ }catch{document.querySelector("main").inert=false;document.querySelector("#landing").innerHTML='<p>Could not open the private database.</p><button class="btn" onclick="location.reload()">Retry</button>';cloudStatus("Connection unavailable")}
+}
+window.addEventListener("beforeunload",e=>{if(privateMode&&(pending||busy)){e.preventDefault();e.returnValue=""}});
+
 /* ---------------- go ---------------- */
-S = load();
-save();
+S = privateMode?{stages:[],projects:[]}:load();
 renderAll();
+if(privateMode)startCloud(); else save();
 })();
 </script>
 </body>
 </html>
+
